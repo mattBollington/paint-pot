@@ -1,6 +1,6 @@
 /*
- * Blend — puzzle engine.
- * Pure logic, no DOM. Runs in the browser (window.BlendEngine) and in Node (require).
+ * Paint Pot — puzzle engine.
+ * Pure logic, no DOM. Runs in the browser (window.PaintPotEngine) and in Node (require).
  *
  * Colors: 0 red, 1 yellow, 2 blue. Mixes: 3 orange (R+Y), 4 green (Y+B), 5 purple (R+B).
  * A dot of a primary color (0-2) means both squares are that color.
@@ -10,7 +10,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
-  else root.BlendEngine = api;
+  else root.PaintPotEngine = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
@@ -503,7 +503,7 @@
   }
 
   /* ---------- daily puzzles ---------- */
-  const EPOCH_UTC = Date.UTC(2026, 10, 26); // Blend #1
+  const EPOCH_UTC = Date.UTC(2026, 10, 26); // Paint Pot #1
   const WEEKDAY_DIFFICULTY = ['hard', 'easy', 'easy', 'medium', 'medium', 'medium', 'hard']; // Sun..Sat
 
   function dateKey(d) {
@@ -516,7 +516,7 @@
   function dailyDifficulty(d) { return WEEKDAY_DIFFICULTY[d.getDay()]; }
   function dailyPuzzle(d) {
     const key = dateKey(d);
-    const p = generate({ size: 6, difficulty: dailyDifficulty(d), seed: hashString('blend-daily:' + key) });
+    const p = generate({ size: 6, difficulty: dailyDifficulty(d), seed: hashString('blend-daily:' + key) /* keep 'blend-' (the game's old name): changing it changes every daily */ });
     p.key = key;
     p.number = dailyNumber(d);
     return p;

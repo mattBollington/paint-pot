@@ -1,5 +1,5 @@
 // Offline support for the web version. Bump VERSION whenever you ship changes.
-const VERSION = 'blend-20261127064231';
+const VERSION = 'paintpot-20261128152030';
 const ASSETS = [
   './', 'index.html', 'styles.css', 'js/engine.js', 'js/app.js',
   'fonts/fonts.css', 'fonts/bricolage-grotesque.woff2', 'fonts/figtree.woff2',

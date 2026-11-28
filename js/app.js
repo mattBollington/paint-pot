@@ -1,13 +1,13 @@
-/* Blend — app UI. Needs engine.js (window.BlendEngine). No build step, no dependencies. */
+/* Paint Pot — app UI. Needs engine.js (window.PaintPotEngine). No build step, no dependencies. */
 (function () {
   'use strict';
 
-  const E = window.BlendEngine;
+  const E = window.PaintPotEngine;
   const COLORS = ['red', 'yellow', 'blue', 'orange', 'green', 'purple'];
   const DIFF_LABEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
   const DIFF_PIPS = { easy: 1, medium: 2, hard: 3 };
   const COUNT = ['no', 'one', 'two', 'three', 'four'];
-  const SHARE_URL = 'https://mattbollington.github.io/blend/'; // where shared results link to
+  const SHARE_URL = 'https://mattbollington.github.io/paint-pot/'; // where shared results link to
   const MAP_EMOJI = ['🟨', '🟧', '🟥', '🟪'];
   const GIVEN_EMOJI = '⬜';
 
@@ -25,7 +25,7 @@
   const sizeLabel = (rows, cols) => `${cols}×${rows}`; // width × height
 
   /* ---------------- storage ---------------- */
-  const PREFIX = 'blend:';
+  const PREFIX = 'blend:'; // the game's old name; keep it so saved progress and streaks survive
   const Store = {
     get(key, fallback) {
       try { const raw = localStorage.getItem(PREFIX + key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -215,7 +215,7 @@
   function levelPuzzle(info) {
     if (info.level === 1) return warmupPuzzle();
     const ch = info.chapter;
-    return E.generate({ rows: ch.rows, cols: ch.cols, difficulty: info.difficulty, seed: E.hashString('blend-journey:' + info.level) });
+    return E.generate({ rows: ch.rows, cols: ch.cols, difficulty: info.difficulty, seed: E.hashString('blend-journey:' + info.level) /* keep: changing it changes every level */ });
   }
 
   const journey = Object.assign({ next: 1, stars: {}, best: {} }, Store.get('journey', {}));
@@ -898,9 +898,9 @@
   function shareText(info) {
     const { mode, puzzle, finalTime, hints, editedAt } = info;
     const cols = puzzle.cols;
-    const head = mode === 'daily' ? `Blend #${puzzle.number} · ${DIFF_LABEL[puzzle.difficulty]}`
-      : mode === 'journey' ? `Blend Journey · Level ${info.level} (${sizeLabel(puzzle.rows, puzzle.cols)}) ${'★'.repeat(info.stars)}${'☆'.repeat(3 - info.stars)}`
-      : `Blend practice · ${DIFF_LABEL[puzzle.difficulty]}`;
+    const head = mode === 'daily' ? `Paint Pot #${puzzle.number} · ${DIFF_LABEL[puzzle.difficulty]}`
+      : mode === 'journey' ? `Paint Pot Journey · Level ${info.level} (${sizeLabel(puzzle.rows, puzzle.cols)}) ${'★'.repeat(info.stars)}${'☆'.repeat(3 - info.stars)}`
+      : `Paint Pot practice · ${DIFF_LABEL[puzzle.difficulty]}`;
     const sub = `⏱️ ${fmtTime(finalTime)} · ${hints ? hints + ' hint' + (hints > 1 ? 's' : '') : 'no hints'}`;
     let grid = '';
     if (puzzle.rows * puzzle.cols <= 36) {
@@ -955,7 +955,7 @@
     if (!hints && ms < 90000) return 'Masterpiece';
     if (!hints && ms < 180000) return 'Beautifully blended';
     if (!hints) return 'Fresh paint';
-    return 'Blended';
+    return 'Nicely mixed';
   }
 
   function statTiles() {
@@ -983,7 +983,7 @@
         <button class="btn btn-primary" data-act="share-current">${ICON.share}Share</button>
         ${daily ? '<button class="btn btn-ghost" data-act="journey-map">Journey</button>' : `<button class="btn btn-ghost" data-act="next-practice">Next puzzle</button>`}
       </div>
-      ${daily ? '<p class="next-line">Next Blend in <b class="countdown" data-countdown></b></p>' : ''}
+      ${daily ? '<p class="next-line">Next daily in <b class="countdown" data-countdown></b></p>' : ''}
     </div>`, { onShare: () => share(shareText(info)) });
     tickCountdowns();
     if (awards.length) { Sound.award(); haptic('success'); }
@@ -1074,7 +1074,7 @@
         <div class="mix-pair"><span class="mc empty">?</span>${miniDot(3)}<span class="mc target" style="--c:var(--yellow)"><span class="sym s1"></span></span>${miniDot(4)}<span class="mc empty">?</span></div>
         <p><strong>The trick:</strong> a square between an orange dot and a green dot must be yellow. It's the only color they share.</p>
       </div>
-      <p class="help-note">A new daily puzzle every day, the same for everyone. The Journey grows from 3×3 boards up to 9×12.</p>
+      <p class="help-note">Every puzzle has exactly one answer, and you never need to guess. A new daily puzzle every day, the same for everyone. The Journey grows from 3×3 boards up to 9×12.</p>
       <div class="sheet-actions"><button class="btn btn-ghost" data-act="tutorial">Try a warm-up</button><button class="btn btn-primary" data-act="close-sheet">Let's play</button></div>
     `);
     Store.set('seenHelp', true);
@@ -1370,7 +1370,7 @@
     if (Plugins.SplashScreen) Plugins.SplashScreen.hide().catch(() => {});
     if (!Store.get('seenHelp', false)) setTimeout(openHelp, reduceMotion.matches ? 100 : 900);
     const devHost = /^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.|10\.)/.test(location.hostname);
-    if ('serviceWorker' in navigator && !isNative && !devHost && !window.BLEND_SINGLE_FILE && /^https?:$/.test(location.protocol)) {
+    if ('serviceWorker' in navigator && !isNative && !devHost && !window.PAINTPOT_SINGLE_FILE && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
   }

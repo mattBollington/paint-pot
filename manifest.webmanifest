@@ -1,6 +1,6 @@
 {
-  "name": "Blend: Daily Color Puzzle",
-  "short_name": "Blend",
+  "name": "Paint Pot: Color Logic Puzzle",
+  "short_name": "Paint Pot",
   "description": "A daily color-mixing logic puzzle. Two of each color in every row and column; every dot shows the mix.",
   "start_url": "./",
   "scope": "./",
